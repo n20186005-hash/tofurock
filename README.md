@@ -13,11 +13,19 @@
 
 ## 網域設定
 
-站點正式網址只從 `astro.config.ts` 的 `site` 設定派生。建置時可用 `PUBLIC_SITE_URL` 提供正式網址；未提供時，專案仍可正常建置，canonical 與 Open Graph URL 會以相對路徑或省略方式降級，sitemap 也不會啟用。
+站點正式網址預設為 `https://tofurock.com`，寫死在 `astro.config.ts` 的 `site` 設定。這能確保 canonical、Open Graph URL 與 sitemap 永遠是絕對 HTTPS 網址。建置時仍可用 `PUBLIC_SITE_URL` 環境變數覆寫（例如部署到預覽環境）。
 
 ```bash
 PUBLIC_SITE_URL="$正式網域" pnpm build
 ```
+
+### HTTPS 與網域規範化（Cloudflare 控制台）
+
+本專案以 Cloudflare Workers Static Assets 部署（見 `wrangler.jsonc`，僅設定 `assets.directory` 與 `not_found_handling`，沒有 `main` worker），域名層級的 301 無法由程式碼處理，須在 Cloudflare 控制台完成：
+
+- 開啟 **Always Use HTTPS**，讓 `http://tofurock.com` 永久 301 到 `https://tofurock.com`。
+- 若曾使用 `www` 子網域，請統一為 apex（或反之），避免重複收錄。
+- 確認 Google Search Console 的網址檢查所選規範網址為 `https://tofurock.com/...`。
 
 ## 開發與檢查
 

@@ -3,7 +3,8 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import MapEmbed from "@/components/MapEmbed.astro";
 import PageHero from "@/components/PageHero.astro";
 import WeatherWidget from "@/components/WeatherWidget.astro";
-import { attraction, createAttractionStructuredData, parkingInfo, parkingSpots, transportOptions } from "@/data/site";
+import SourcesSection from "@/components/SourcesSection.astro";
+import { attraction, createAttractionStructuredData, parkingInfo, parkingSpots, parkingVerifiedDate, transportOptions } from "@/data/site";
 ---
 <BaseLayout title="頭前溪豆腐岩交通與停車場｜開車導航、公車轉乘、豆腐岩怎麼去" description="頭前溪豆腐岩怎麼去？整理頭前溪停車場位置、免費停車、開車導航、高鐵台鐵與公車轉乘、計程車與步行路線，一次搞懂抵達方式。" jsonLd={createAttractionStructuredData(Astro.site)}>
   <PageHero
@@ -132,6 +133,9 @@ import { attraction, createAttractionStructuredData, parkingInfo, parkingSpots, 
           </article>
         ))}
       </div>
+      <p class="mt-5 rounded-2xl bg-river-900/5 p-4 text-sm leading-7 text-ink-900/70">
+        以上停車資訊為整理與現場經驗彙整，核對時間：{parkingVerifiedDate}。實際車位、收費與是否因河川施工或活動管制封閉，請以現場公告與主管機關最新資訊為準。
+      </p>
     </div>
     <div class="glass-panel rounded-[2rem] p-8">
       <p class="section-kicker">遊覽時間</p>
@@ -140,4 +144,6 @@ import { attraction, createAttractionStructuredData, parkingInfo, parkingSpots, 
       <p class="mt-4 leading-8 text-ink-900/72">晴天午後、夕陽前後與橋燈初亮時最容易拍出層次；但夜間請留在堤岸遠拍，不要下到河道。</p>
     </div>
   </section>
+
+  <SourcesSection compact />
 </BaseLayout>

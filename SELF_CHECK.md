@@ -6,7 +6,7 @@
 - packageManager 固定為 pnpm@11.18.0。
 - engines 支援 Node.js 22.12.0 以上，`.node-version` 建議使用 24.18.0。
 - pnpm-workspace.yaml 僅允許 esbuild、sharp、workerd 執行安裝腳本。
-- 站點 URL 由 astro.config.ts 的 site 設定派生；未提供 PUBLIC_SITE_URL 時 sitemap 不啟用。
+- 站點 URL 預設為 https://tofurock.com（astro.config.ts 的 site 設定），可由 PUBLIC_SITE_URL 覆寫；sitemap 預設啟用並只含 HTTPS 絕對網址。
 - Google 地圖 iframe 已改為 zh-TW / tw。
 - 專案原始碼與 public 資產未檢出 常見占位或非法內容。
 

@@ -1,6 +1,7 @@
 ---
 import PageHero from "@/components/PageHero.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import SourcesSection from "@/components/SourcesSection.astro";
 import { attraction, createAttractionStructuredData, galleryImages } from "@/data/site";
 ---
 <BaseLayout title="景點故事" description="認識新竹竹北頭前溪豆腐岩的形成、拍攝重點與安全提醒。" jsonLd={createAttractionStructuredData(Astro.site)}>
@@ -93,4 +94,6 @@ import { attraction, createAttractionStructuredData, galleryImages } from "@/dat
       </p>
     </div>
   </section>
+
+  <SourcesSection />
 </BaseLayout>

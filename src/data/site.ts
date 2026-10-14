@@ -35,8 +35,8 @@ export const attraction = {
   latitude: 24.7998907,
   longitude: 121.0296557,
   ratingValue: "4.0",
-  reviewCount: 4203,
-  ratingSyncDate: "2026 年 9 月",
+  reviewCount: 4206,
+  ratingSyncDate: "2026 年 10 月",
   googleMapsUrl: "https://maps.app.goo.gl/NM2FutiUt5QBLphA7",
   openingHoursText: "每日 24 小時戶外開放；雨後、漲水與夜間請勿靠近河道。",
   feeText: "戶外河岸景觀，通常無售票口；如遇河川工程、封閉或活動管制，以現場公告為準。",
@@ -148,6 +148,23 @@ export const parkingSpots = [
     note: "請停在合法格位，避開橋下出入口、工程車動線與轉角，以免影響通行或被拖吊。",
   },
 ];
+
+// 停車與現場資訊的資料核對時間；實際車位、收費與管制以現場與主管機關公告為準。
+export const parkingVerifiedDate = "2026 年 10 月";
+
+// 政府水域安全與景點性質說明：新竹縣政府曾說明豆腐岩為隆恩攔河堰下游減緩河床
+// 冲刷的護床消波構造，非正式規劃觀光景點，河段有濕滑、水深與降雨後危險。
+export const safetySource = {
+  authority: "新竹縣政府（水利相關單位）",
+  authorityUrl: "https://www.hsinchu.gov.tw/",
+  statement:
+    "豆腐岩為頭前溪隆恩攔河堰下游用於減緩河床冲刷的護床消波構造，並非正式規劃的觀光景點；所在河段有濕滑、水深及降雨後水位暴漲的危險。",
+  verifiedDate: "2026 年 10 月",
+};
+
+// 本站定位說明：獨立第三方旅遊指南，非景點管理機關。
+export const siteDisclaimer =
+  "本站為獨立第三方旅遊指南，與景點管理機關無隸屬或合作關係；開放與管制狀態請以現場公告與主管機關最新資訊為準。";
 
 export const foodAreas = [
   {
@@ -363,5 +380,16 @@ export function createBreadcrumbStructuredData(
       { "@type": "ListItem", position: 1, name: "首頁", item: home },
       { "@type": "ListItem", position: 2, name: label, item: current },
     ],
+  };
+}
+
+export function createWebSiteStructuredData(site: URL | undefined) {
+  const siteUrl = (site ? site.toString().replace(/\/$/, "") : `https://${siteDomain}`) + "/";
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: `${attraction.name} 旅遊指南`,
+    url: siteUrl,
+    inLanguage: "zh-Hant-TW",
   };
 }
