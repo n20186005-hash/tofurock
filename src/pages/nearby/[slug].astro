@@ -10,6 +10,8 @@ const { guide } = Astro.props as { guide: (typeof guides)[number] };
 const { name, address, area, intro, photo, source, rating } = guide;
 const params = new URLSearchParams({ api: "1", query: `${name} ${address}` });
 const map = `https://www.google.com/maps/search/?${params}`;
+const coordinates = `${guide.lat.toFixed(6)}, ${guide.lon.toFixed(6)}`;
+const coordinateMap = `https://www.google.com/maps/search/?${new URLSearchParams({ api: "1", query: coordinates })}`;
 const related = guides.filter((place) => place.area === area && place.slug !== guide.slug).slice(0, 3);
 const schema = {
   "@context": "https://schema.org",
@@ -44,11 +46,17 @@ const schema = {
     )}
   </section>
   <div class="mx-auto grid max-w-5xl gap-6 px-4 pb-16 sm:px-6 lg:px-8">
-    <section class="glass-panel rounded-[2rem] p-7">
-      <h2 class="text-2xl font-black">關於{name}</h2>
+    <section id="about" class="glass-panel rounded-[2rem] p-7" aria-labelledby="about-title">
+      <h2 id="about-title" class="text-2xl font-black">關於{name}</h2>
+      {guide.manager && <p class="mt-4 leading-8"><strong>{guide.managementRole}：</strong><a href={guide.managementSource || source} class="underline">{guide.manager}</a></p>}
       <p class="mt-4 leading-8">{guide.background}</p>
-      {guide.manager && <p class="mt-4 leading-8"><strong>管理單位：</strong><a href={guide.managementSource || source} class="underline">{guide.manager}</a></p>}
       <a href={source} class="mt-4 inline-block font-bold text-river-700 underline">景點資料與公告</a>
+    </section>
+    <section class="glass-panel rounded-[2rem] p-7">
+      <h2 class="text-2xl font-black">遊覽建議與景點特色</h2>
+      <p class="mt-4 leading-8">{guide.visitAdvice}</p>
+      <h3 class="mt-5 text-lg font-black">現場觀察重點</h3>
+      <p class="mt-2 leading-8">{guide.observations}</p>
     </section>
     <section class="glass-panel rounded-[2rem] p-7">
       <h2 class="text-2xl font-black">基本資料與交通</h2>
@@ -70,7 +78,9 @@ const schema = {
       <ol class="mt-4 list-decimal space-y-3 pl-6 leading-8">
         {guide.route.map((step) => <li>{step}</li>)}
       </ol>
-      <p class="mt-4 leading-8">{guide.photoTip}</p>
+      <h3 class="mt-5 text-lg font-black">拍照位置</h3>
+      <p class="mt-2 leading-8">{guide.photoPosition}</p>
+      <p class="mt-3 leading-8">{guide.photoTip}</p>
       <p class="mt-3 leading-8">{guide.note}</p>
     </section>
     <section class="glass-panel rounded-[2rem] p-7">
@@ -86,6 +96,7 @@ const schema = {
       {rating && <p class="mt-3"><a class="underline" href={rating.url}>Tripadvisor</a> {rating.score}/5（{rating.count} 則評價） · {rating.date} 查閱</p>}
       <p class="mt-3 leading-8">{address}</p>
       <a href={map} class="mt-3 inline-block font-bold text-river-700 underline">查看{name}的地圖與最新評價</a>
+      <a href={coordinateMap} class="mt-3 block text-sm font-bold text-river-700 underline">在地圖查看景點座標（{coordinates}）</a>
     </section>
     {related.length > 0 && (
       <section class="glass-panel rounded-[2rem] p-7">
