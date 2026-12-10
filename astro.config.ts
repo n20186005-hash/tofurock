@@ -1,3 +1,4 @@
+import { copyFile } from "node:fs/promises";
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
@@ -11,7 +12,18 @@ const site =
 export default defineConfig({
   site,
   trailingSlash: "always",
-  integrations: site ? [sitemap()] : [],
+  integrations: [
+    sitemap(),
+    {
+      name: "direct-sitemap",
+      hooks: {
+        "astro:build:done": async ({ dir }) => {
+          // The generated site fits in a single child sitemap.
+          await copyFile(new URL("sitemap-0.xml", dir), new URL("sitemap.xml", dir));
+        },
+      },
+    },
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

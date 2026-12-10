@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tofurock.com/sitemap-index.xml
+Sitemap: https://tofurock.com/sitemap.xml
