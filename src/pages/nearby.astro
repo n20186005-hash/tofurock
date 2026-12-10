@@ -1,12 +1,19 @@
 ---
 import PageHero from "@/components/PageHero.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { createAttractionStructuredData, nearbyPlaces } from "@/data/site";
+import guides from "@/data/nearby-guides.json";
+import { nearbyPlaces } from "@/data/site";
+const detailSlugs: Record<string, string> = {
+  xinwawu: "xinwawu",
+  "touqian-riverside": "touqian-riverside",
+  "liujia-station": "hsr-hsinchu",
+  "shuizhen-park": "shuizhen-park",
+};
 ---
-<BaseLayout title="竹北景點推薦｜豆腐岩周邊 6 大順遊景點" description="頭前溪豆腐岩周邊的竹北景點：新瓦屋客家文化保存區、頭前溪河濱自行車道、水圳森林公園、新竹喜來登周邊商圈與新竹市區小吃，串成不趕路的竹北一日遊。" jsonLd={createAttractionStructuredData(Astro.site)}>
+<BaseLayout title="竹北與新竹景點｜豆腐岩周邊順遊指南" description="頭前溪豆腐岩周邊的竹北景點：新瓦屋客家文化保存區、頭前溪河濱自行車道、水圳森林公園、新竹喜來登周邊商圈與新竹市區小吃，串成不趕路的竹北一日遊。">
   <PageHero
     kicker="周邊順遊"
-    title="周邊景點：竹北 6 大順遊景點"
+    title="豆腐岩周邊景點：竹北與新竹順遊"
     description="豆腐岩適合當作短暫景觀點，和文化保存區、河濱自行車道、水圳森林公園、喜來登周邊商圈與新竹市區小吃串成不趕路的竹北一日遊。"
     image="/images/gallery-zhubei-skyline.webp"
     imageAlt="豆腐岩附近的竹北城市與河岸景觀"
@@ -20,6 +27,9 @@ import { createAttractionStructuredData, nearbyPlaces } from "@/data/site";
           <h2 class="mt-3 text-3xl font-black text-ink-900">{place.name}</h2>
           <p class="mt-5 leading-8 text-ink-900/72">{place.description}</p>
           <div class="mt-6 flex flex-wrap items-center gap-3">
+            {guides.some((guide) => guide.slug === detailSlugs[place.id]) && (
+              <a href={`/nearby/${detailSlugs[place.id]}/`} class="text-sm font-bold text-river-700 underline">景點攻略 →</a>
+            )}
             <button type="button" data-save-place={place.id} class="rounded-full bg-river-900 px-5 py-3 text-sm font-black text-tofu-50">加入行程清單</button>
             <a href="/itinerary/" class="text-sm font-bold text-river-700 underline-offset-2 hover:underline">看怎麼排成竹北一日遊 →</a>
           </div>
@@ -44,6 +54,20 @@ import { createAttractionStructuredData, nearbyPlaces } from "@/data/site";
       </ol>
       <p class="mt-6 leading-8 text-ink-900/72">想看完整動線與停留時間，請參考 <a href="/itinerary/" class="font-bold text-river-700 underline-offset-2 hover:underline">竹北一日遊行程清單</a>。</p>
     </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8" aria-labelledby="nearby-guides">
+    <h2 id="nearby-guides" class="text-3xl font-black text-ink-900">周邊景點專頁</h2>
+    {[...new Set(guides.map((guide) => guide.area))].map((area) => (
+      <div class="mt-8">
+        <h3 class="text-xl font-black text-river-900">{area}</h3>
+        <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {guides.filter((guide) => guide.area === area).map((guide) => (
+            <li><a href={`/nearby/${guide.slug}/`} class="glass-panel block rounded-2xl p-4 font-bold text-river-700 hover:underline">{guide.name}</a></li>
+          ))}
+        </ul>
+      </div>
+    ))}
   </section>
 
   <script>

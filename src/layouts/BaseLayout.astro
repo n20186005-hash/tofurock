@@ -8,6 +8,7 @@ export interface Props {
   title?: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
   noindex?: boolean;
 }
@@ -16,6 +17,7 @@ const {
   title,
   description = attraction.description,
   image = attraction.ogImage,
+  imageAlt = `${attraction.name} 竹北市河岸景觀`,
   jsonLd,
   noindex = false,
 } = Astro.props;
@@ -53,7 +55,7 @@ if (title && Astro.site) {
     <meta property="og:description" content={description} />
     {Astro.site && <meta property="og:url" content={canonicalUrl} />}
     {absoluteImage && <meta property="og:image" content={absoluteImage} />}
-    {absoluteImage && <meta property="og:image:alt" content={`${attraction.name} 竹北市河岸景觀`} />}
+    {absoluteImage && <meta property="og:image:alt" content={imageAlt} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />

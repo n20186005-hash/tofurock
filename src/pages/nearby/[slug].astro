@@ -1,0 +1,99 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import guides from "@/data/nearby-guides.json";
+
+export function getStaticPaths() {
+  return guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+
+const { guide } = Astro.props as { guide: (typeof guides)[number] };
+const { name, address, area, intro, photo, source, rating } = guide;
+const params = new URLSearchParams({ api: "1", query: `${name} ${address}` });
+const map = `https://www.google.com/maps/search/?${params}`;
+const related = guides.filter((place) => place.area === area && place.slug !== guide.slug).slice(0, 3);
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "TouristAttraction",
+  name,
+  description: intro,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  address,
+  hasMap: map,
+  geo: { "@type": "GeoCoordinates", latitude: guide.lat, longitude: guide.lon },
+  ...(photo && { image: new URL(photo, Astro.site).href }),
+};
+---
+<BaseLayout title={`${name}｜交通、開放資訊與遊覽指南`} description={intro} image={photo || undefined} imageAlt={photo ? guide.caption : undefined} jsonLd={schema}>
+  <section class:list={["mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 lg:px-8", photo && "lg:grid-cols-2"]}>
+    <div>
+      <a href="/nearby/" class="font-bold text-river-700">← 周邊景點</a>
+      <p class="section-kicker mt-6">{area}</p>
+      <h1 class="mt-4 text-4xl font-black text-ink-900 sm:text-5xl">{name}</h1>
+      <p class="mt-5 text-lg leading-8">{intro}</p>
+      {guide.hours && <p class="mt-4 leading-7">{guide.hours}</p>}
+      <div class="mt-6 flex flex-wrap gap-4">
+        <a href={map} class="primary-action px-5 py-3">在 Google 地圖開啟</a>
+        <a href="#reviews" class="self-center font-bold text-river-700">{rating ? `${rating.score}/5（${rating.count} 則評價）` : "遊客評價"}</a>
+      </div>
+    </div>
+    {photo && (
+      <figure class="glass-panel overflow-hidden rounded-[2rem] p-2">
+        <img src={photo} alt={guide.caption} width={guide.width} height={guide.height} decoding="async" class="aspect-[3/2] w-full rounded-[1.5rem] object-cover" />
+        <figcaption class="px-4 py-3 text-sm">{guide.caption} · <a href={guide.photoSource} class="underline">照片來源</a></figcaption>
+      </figure>
+    )}
+  </section>
+  <div class="mx-auto grid max-w-5xl gap-6 px-4 pb-16 sm:px-6 lg:px-8">
+    <section class="glass-panel rounded-[2rem] p-7">
+      <h2 class="text-2xl font-black">關於{name}</h2>
+      <p class="mt-4 leading-8">{guide.background}</p>
+      {guide.manager && <p class="mt-4 leading-8"><strong>管理單位：</strong><a href={guide.managementSource || source} class="underline">{guide.manager}</a></p>}
+      <a href={source} class="mt-4 inline-block font-bold text-river-700 underline">景點資料與公告</a>
+    </section>
+    <section class="glass-panel rounded-[2rem] p-7">
+      <h2 class="text-2xl font-black">基本資料與交通</h2>
+      <dl class="mt-4 divide-y divide-river-900/10">
+        {[
+          ["地址或入口", address],
+          ["建議停留", guide.duration],
+          ["開放時間", guide.hours],
+          ["門票或費用", guide.fee],
+        ].filter(([, value]) => value).map(([label, value]) => (
+          <div class="grid gap-1 py-3 sm:grid-cols-[9rem_1fr]"><dt class="font-bold">{label}</dt><dd>{value}</dd></div>
+        ))}
+      </dl>
+      <h3 class="mt-5 text-lg font-black">怎麼去</h3>
+      <p class="mt-2 leading-8">{guide.transport}</p>
+    </section>
+    <section class="glass-panel rounded-[2rem] p-7">
+      <h2 class="text-2xl font-black">遊覽路線與拍照</h2>
+      <ol class="mt-4 list-decimal space-y-3 pl-6 leading-8">
+        {guide.route.map((step) => <li>{step}</li>)}
+      </ol>
+      <p class="mt-4 leading-8">{guide.photoTip}</p>
+      <p class="mt-3 leading-8">{guide.note}</p>
+    </section>
+    <section class="glass-panel rounded-[2rem] p-7">
+      <h2 class="text-2xl font-black">常見問題</h2>
+      <div class="mt-4 divide-y divide-river-900/10">
+        {guide.faq.map(([question, answer]) => (
+          <details class="py-4"><summary class="cursor-pointer font-bold">{question}</summary><p class="mt-3 leading-8">{answer}</p></details>
+        ))}
+      </div>
+    </section>
+    <section id="reviews" class="glass-panel rounded-[2rem] p-7">
+      <h2 class="text-2xl font-black">遊客評價與地圖</h2>
+      {rating && <p class="mt-3"><a class="underline" href={rating.url}>Tripadvisor</a> {rating.score}/5（{rating.count} 則評價） · {rating.date} 查閱</p>}
+      <p class="mt-3 leading-8">{address}</p>
+      <a href={map} class="mt-3 inline-block font-bold text-river-700 underline">查看{name}的地圖與最新評價</a>
+    </section>
+    {related.length > 0 && (
+      <section class="glass-panel rounded-[2rem] p-7">
+        <h2 class="text-2xl font-black">同區順遊</h2>
+        <ul class="mt-4 flex flex-wrap gap-4">
+          {related.map((place) => <li><a class="font-bold text-river-700 underline" href={`/nearby/${place.slug}/`}>{place.name}</a></li>)}
+        </ul>
+      </section>
+    )}
+  </div>
+</BaseLayout>
