@@ -1,0 +1,368 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const routes = [
+  {
+    id: "culture",
+    name: "人文線",
+    heading: "從新竹車站走到城隍廟",
+    description: "第一次到新竹，可以沿站前街廓走讀竹塹城。全程步行，最後在廟埕用餐。",
+    duration: "約 2–3 小時（含廟口用餐）",
+    color: "#8b342a",
+    dash: "10 4",
+    label: [
+      153,
+      166
+    ],
+    tip: "想避開廟口排隊，平日近午出發並在正午前抵達。三處公共參觀空間可自行走訪。",
+    stops: [
+      {
+        name: "新竹火車站", path: "/nearby/hsinchu-station/",
+        source: "https://media.taiwan.net.tw/zh-tw/portal/travel/details/attraction_376580000a_000027",
+        transfer: "從臺鐵新竹站前站出發",
+        duration: "15–20 分鐘", visit: "上午看站房正面與站前街廓。廣場免費，搭車另購車票。", x: 224, y: 228,
+      },
+      {
+        name: "迎曦門（東門城）", path: "/nearby/east-gate/",
+        source: "https://media.taiwan.net.tw/zh-tw/portal/travel/details/attraction_376580000a_000029",
+        transfer: "沿中正路往東門圓環步行約 5–10 分鐘",
+        duration: "15–25 分鐘", visit: "上午看城門石基及城樓。公共區域免費，依標線與行人通道通行。", x: 218, y: 199,
+      },
+      {
+        name: "新竹都城隍廟", path: "/nearby/chenghuang-temple/",
+        source: "https://taiwangods.moi.gov.tw/Religious_Culture/html/Landscape/1_0011.aspx?i=9",
+        transfer: "從迎曦門沿東門街往中山路步行約 8–12 分鐘",
+        duration: "30–45 分鐘", visit: "近午逛廟埕。參拜免費，餐飲自費，祭典期間依廟方動線。", x: 180, y: 195,
+      },
+    ],
+  },
+  {
+    id: "ecology",
+    name: "生態線",
+    heading: "由十八尖山走向青草湖",
+    description: "在竹市東南側看三種不同棲地。把有坡度的山徑排在體力最好的早上，湖畔放在最後。",
+    duration: "約 3.5–5 小時（含短程叫車與休息）",
+    color: "#226548",
+    dash: "4 4",
+    label: [
+      265,
+      347
+    ],
+    tip: "雨後植物園土徑容易濕滑，可縮短林徑段。三站戶外散步無須預訂，雷雨時改走市區室內行程。",
+    stops: [
+      {
+        name: "十八尖山", path: "/nearby/eighteen-peaks/",
+        source: "https://tourism.hccg.gov.tw/guide/attractions?item=3556",
+        transfer: "臺鐵新竹站到博愛街入口，車程約 10–15 分鐘",
+        duration: "50–75 分鐘", visit: "早上走林蔭主徑後原路折返。公共步道免費。", x: 293, y: 280,
+      },
+      {
+        name: "高峰植物園", path: "/nearby/gaofeng-botanical-garden/",
+        source: "https://media.taiwan.net.tw/zh-tw/portal/travel/details/attraction_376580000a_000034",
+        transfer: "回博愛街入口，叫車到高翠路、寶山路口約 10–15 分鐘",
+        duration: "45–60 分鐘", visit: "上午選短環線讀植物解說，沿開放路徑走。免費入園。", x: 265, y: 307,
+      },
+      {
+        name: "青草湖", path: "/nearby/qingcao-lake/",
+        source: "https://www.taiwan.net.tw/m1.aspx?id=C100_410&sNo=0001109",
+        transfer: "由植物園入口叫車至明湖路湖岸，約 10–15 分鐘",
+        duration: "35–55 分鐘", visit: "中午前後走一段公開湖岸步道。免費參觀，留在步道上。", x: 222, y: 334,
+      },
+    ],
+  },
+  {
+    id: "coast",
+    name: "濱海線",
+    heading: "從南寮漁港往香山看潮間帶",
+    description: "由北往南看漁港、運河與濕地。先查賞蟹步道公告，再倒推前兩站的出發時間。",
+    duration: "約 3–4.5 小時（含兩段車程及用餐，單程）",
+    color: "#155b7e",
+    dash: "12 4 2 4",
+    label: [
+      88,
+      61
+    ],
+    tip: "想參觀賞蟹步道，先在市府生態網核對當日潮汐及開放時段。封閉時依現場公告取消該段，勿進入泥灘。",
+    stops: [
+      {
+        name: "新竹漁港（南寮）", path: "/nearby/hsinchu-fishing-port/",
+        source: "https://media.taiwan.net.tw/zh-tw/portal/travel/details/attraction_376580000a_000053",
+        transfer: "臺鐵新竹站出發，自駕或叫車約 20–30 分鐘",
+        duration: "40–60 分鐘", visit: "假日早一點逛港邊。公共空間免費，漁產及餐飲自費。", x: 105, y: 95,
+      },
+      {
+        name: "港南運河公園", path: "/nearby/gangnan-canal-park/",
+        source: "https://ssw.hccg.gov.tw/viewpoint/8",
+        transfer: "由漁港沿海岸道路南行，自駕或叫車約 10–15 分鐘",
+        duration: "25–40 分鐘", visit: "白天走開放的運河岸步道看拱橋。散步免費。", x: 72, y: 154,
+      },
+      {
+        name: "香山濕地賞蟹步道", path: "/nearby/xiangshan-crab-trail/",
+        source: "https://ssw.hccg.gov.tw/travel",
+        transfer: "由港南續向南至香山濕地海洋保育教育中心，車程約 10–20 分鐘",
+        duration: "30–60 分鐘", visit: "依公告開放時段參觀。一般步道走訪無須購票，活動依主辦方規則。", x: 90, y: 262,
+      },
+    ],
+  },
+  {
+    id: "family",
+    name: "親子線",
+    heading: "在新竹公園看動物和玻璃",
+    description: "一個園區就能散步、看展和逛動物園。午睡時間固定的家庭，可以挑其中一個館玩。",
+    duration: "約 3–4 小時（含休息）",
+    color: "#83520e",
+    dash: "2 4",
+    label: [
+      263,
+      163
+    ],
+    tip: "以週二至週日的上午優先，行前查看動物園入口公告及玻工館售票時段。團體和活動依館方公告辦理。",
+    stops: [
+      {
+        name: "新竹公園（麗池）", path: "/nearby/hsinchu-park/",
+        source: "https://tourism.hccg.gov.tw/guide/attractions?item=3536",
+        transfer: "從臺鐵新竹站往公園路步行約 15–20 分鐘",
+        duration: "20–35 分鐘", visit: "上午先沿麗池公共步道走一段。公園免費。", x: 267, y: 207,
+      },
+      {
+        name: "玻璃工藝博物館", path: "/nearby/glass-museum/",
+        source: "https://media.taiwan.net.tw/zh-tw/portal/travel/details/attraction_376580000a_000011",
+        transfer: "由麗池沿園內道路步行約 3–8 分鐘",
+        duration: "35–55 分鐘", visit: "開館後看展，入館購票；免票、優惠和活動安排查館方公告。", x: 294, y: 217,
+      },
+      {
+        name: "新竹市立動物園", path: "/nearby/hsinchu-zoo/",
+        source: "https://zoo-info.hccg.gov.tw/visit/price/",
+        transfer: "由玻工館依園區指標步行約 5–10 分鐘",
+        duration: "60–90 分鐘", visit: "上午或午前進園。依園方票價購票，有優惠資格者帶證明。", x: 315, y: 242,
+      },
+    ],
+  },
+  {
+    id: "country",
+    name: "鄉野線",
+    heading: "從北埔客庄到峨眉湖、獅頭山",
+    description: "先在北埔老街用餐，再到峨眉看湖岸，最後到獅山遊客中心。適合想在市區之外留半天到一天的人。",
+    duration: "約 5–6.5 小時（從高鐵新竹站出發並返回，含午餐）",
+    color: "#64417c",
+    dash: "14 4 4 4",
+    label: [
+      373,
+      325
+    ],
+    tip: "先查台灣好行獅山線去回程。這個三站版本建議自駕或預約分段車輛，峨眉湖段另確認接送；擂茶體驗可向店家問時段。",
+    stops: [
+      {
+        name: "北埔老街", path: null,
+        source: "https://www.taiwan.net.tw/m1.aspx?id=A12-00275&sno=0001016",
+        transfer: "高鐵新竹站自駕約 25–40 分鐘；亦可查獅山線到北埔老街的班次",
+        duration: "60–90 分鐘", visit: "上午先走公共街巷，再用午餐。街巷免費，展館、餐飲及體驗各自收費。", x: 431, y: 363,
+      },
+      {
+        name: "峨眉湖", path: null,
+        source: "https://www.tad.gov.tw/m1.aspx?id=9469&sNo=0001016",
+        transfer: "由北埔沿台 3 線往富興、細茅埔一帶，自駕約 15–25 分鐘",
+        duration: "40–60 分鐘", visit: "午飯後走湖岸開放步道，依現場標示折返。公共步道免費。", x: 353, y: 395,
+      },
+      {
+        name: "獅山遊客中心", path: null,
+        source: "https://www.trimt-nsa.gov.tw/zh-tw/attraction/61/",
+        transfer: "從峨眉湖富興一側到六寮，車程約 15–25 分鐘；回高鐵新竹站約 35–55 分鐘",
+        duration: "30–45 分鐘", visit: "下午看遊客中心展示與周邊步道圖。一般參觀無須購票，出發前查開館公告。", x: 366, y: 450,
+      },
+    ],
+  },
+];
+const questions = [
+  {
+    question: "只想看豆腐岩，和哪條路線排在同一天？",
+    answer: "從高鐵新竹站或臺鐵六家站轉車，到開放堤岸停留 20–40 分鐘。若要接人文線，可回六家站搭臺鐵往新竹站，按當天班表預留轉乘時間；河岸管制時可直接走人文線。",
+  },
+  {
+    question: "不開車，哪兩條最省轉乘？",
+    answer: "人文線和親子線都可從臺鐵新竹站步行出發。濱海和鄉野線要先查去回班次；想走齊各站，可事先安排較長路段的接送。",
+  },
+  {
+    question: "上游下大雨，竹北沒下雨，可以去豆腐岩嗎？",
+    answer: "遇上游強降雨、河川水位或放流警戒、現場封閉，請取消河岸行程。水位沒有警報時，也只從開放且合法的堤岸遠觀，勿跨護欄、下河床或踏上護床方塊。",
+  },
+  {
+    question: "帶幼兒只排半天，怎麼取捨？",
+    answer: "先在麗池走一小段，再選動物園或玻璃工藝博物館。想看動物，按園方開門與最後入園時間安排；想減少戶外步行，先查玻工館的展覽與售票。",
+  },
+];
+---
+
+<BaseLayout
+  title="新竹旅遊地圖｜豆腐岩與 5 條半日、一日路線"
+  description="規劃豆腐岩與新竹小旅行。比較舊城、森林、香山濱海、親子公園與北埔峨眉 5 條路線，先查接駁、票務和潮汐再出發。"
+  analytics={false}
+>
+  <section class="mx-auto max-w-6xl px-4 pb-10 pt-12 sm:px-6 lg:px-8">
+    <a href="/nearby/" class="font-bold text-river-700 underline">回周邊景點</a>
+    <h1 class="mt-4 text-4xl font-black text-ink-900 sm:text-5xl">新竹旅遊地圖：豆腐岩與 5 條主題路線</h1>
+    <p class="mt-5 max-w-3xl text-lg leading-8 text-ink-900/80">
+      豆腐岩在竹北的頭前溪岸，海邊、竹市舊城和峨眉客庄各在不同方向。半天選一條最從容：想少轉車就走舊城或新竹公園，想看樹林走東南丘陵，想看潮汐或湖景再往香山或峨眉。圖上編號對應各線造訪順序。
+    </p>
+
+    <figure class="mt-8 overflow-hidden rounded-3xl bg-white ring-1 ring-river-900/15">
+      <p id="map-scroll-hint" class="px-5 py-3 text-sm leading-6 text-ink-900/75 sm:hidden">窄螢幕可左右捲動地圖。使用鍵盤時，聚焦地圖區後可按左右方向鍵。</p>
+      <div class="map-scroll" role="region" aria-labelledby="map-title" aria-describedby="map-scroll-hint" tabindex="0">
+        <svg class="route-map mx-auto block h-auto w-full max-w-2xl" viewBox="0 0 484 490" role="img" aria-labelledby="map-title map-desc">
+          <title id="map-title">新竹五條路線方位示意圖</title>
+          <desc id="map-desc">左側從南寮到香山為濱海線；中央上方是舊城人文線和新竹公園親子線，下方是往青草湖的生態線；右上為竹北高鐵站和豆腐岩；右下由北埔向西到峨眉湖再往南至獅山為鄉野線。每條線的三個編號對應圖下的站點對照及正文。</desc>
+          <rect width="484" height="490" fill="#fbf7e9" />
+          <path d="M0 0H137C104 55 114 84 83 128S67 211 59 260 25 352 8 406L0 422Z" fill="#d9edf1" />
+          <path d="M137 0C100 56 116 81 83 128S67 211 59 260 25 352 8 406" fill="none" stroke="#669e9c" stroke-width="2" />
+          <path d="M484 254C445 256 424 279 395 301S342 318 317 347 276 400 268 490H484Z" fill="#e8eddb" />
+          <path d="M484 282C436 279 416 305 383 321S321 357 312 384 290 453 288 490M484 313C434 307 421 329 386 348S326 406 320 490" fill="none" stroke="#bfcea9" stroke-width="2" />
+          <path d="M482 217C446 212 428 234 393 241S333 241 317 214 281 193 255 170 206 104 172 73 114 64 102 48" fill="none" stroke="#6ca8bd" stroke-width="5" />
+          <path d="M30 35V71m-6-26 6-10 6 10" fill="none" stroke="#183f42" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <g class="map-labels" fill="#183f42" font-size="15" font-weight="700">
+            <text x="30" y="27" text-anchor="middle">北</text>
+            <text x="20" y="139" writing-mode="vertical-rl">臺灣海峽</text>
+            <text x="144" y="104">頭前溪</text>
+            <text x="330" y="141">竹北</text>
+            <text x="146" y="267">新竹市區</text>
+          </g>
+          <circle cx="423" cy="181" r="5" fill="#183f42" />
+          <text class="map-landmark" x="415" y="169" text-anchor="middle" fill="#183f42" font-size="14">高鐵新竹站</text>
+          <rect x="382" y="223" width="12" height="12" rx="2" fill="#183f42" stroke="#fff" stroke-width="2" />
+          <text class="map-landmark" x="390" y="262" text-anchor="middle" fill="#183f42" font-size="15" font-weight="700">豆腐岩</text>
+          {routes.map((route) => (
+            <g>
+              <polyline points={route.stops.map(({ x, y }) => x + "," + y).join(" ")} fill="none" stroke={route.color} stroke-width="4" stroke-dasharray={route.dash} stroke-linecap="round" />
+              <text class="map-route-name" x={route.label[0]} y={route.label[1]} fill={route.color} font-size="17" font-weight="700">{route.name}</text>
+              {route.stops.map(({ x, y }, index) => (
+                <g>
+                  <circle class="map-stop-dot" cx={x} cy={y} r="10" fill={route.color} stroke="#fff" stroke-width="2" />
+                  <text class="map-stop-number" x={x} y={y} dy=".35em" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">{index + 1}</text>
+                </g>
+              ))}
+            </g>
+          ))}
+        </svg>
+      </div>
+      <div class="border-t border-river-900/15 px-5 py-5">
+        <h2 class="text-xl font-black text-river-900">地圖站點對照</h2>
+        <ul class="mt-4 grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+          {routes.map(({ name, color, dash, stops }) => (
+            <li>
+              <h3 class="flex items-center gap-2 text-base font-black text-river-900">
+                <svg aria-hidden="true" width="36" height="12" viewBox="0 0 36 12" class="shrink-0">
+                  <path d="M2 6H34" stroke={color} stroke-width="3" stroke-dasharray={dash} stroke-linecap="round" />
+                </svg>
+                {name}
+              </h3>
+              <ol class="mt-2 list-decimal space-y-1 pl-6 text-base leading-6 text-ink-900 marker:font-bold">
+                {stops.map((stop) => <li>{stop.name}</li>)}
+              </ol>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <figcaption class="px-5 pb-5 text-sm leading-6 text-ink-900/75">方位示意，非等比例導航圖。豆腐岩標記代表堤岸遠觀的行程起點。彩線串聯各站，接駁依下文與現場指示。</figcaption>
+    </figure>
+
+    <nav aria-label="五條路線" class="mt-7 flex flex-wrap gap-3">
+      {routes.map(({ id, name }) => <a href={"#" + id} class="inline-flex min-h-12 items-center rounded-full border border-river-900/25 px-4 font-bold text-river-900 underline-offset-4 hover:underline">{name}</a>)}
+    </nav>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pb-12 sm:px-6 lg:px-8" aria-labelledby="river-visit">
+    <div class="rounded-3xl bg-river-900 p-6 text-tofu-50 sm:p-8">
+      <h2 id="river-visit" class="text-2xl font-black">豆腐岩先查水情</h2>
+      <p class="mt-3 max-w-3xl leading-8">
+        從<a href="/nearby/hsr-hsinchu/" class="font-bold underline">高鐵新竹站／臺鐵六家站</a>轉計程車，請司機在開放的竹北側合法落客點停車，估計車程 10–20 分鐘。開放的公共堤岸觀景免門票，可留 20–40 分鐘。上游強降雨、有水位或放流警戒、現場封閉時，改走市區室內行程。全程留在開放堤岸，勿下河床、跨欄或踏上護床。
+      </p>
+      <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-3 font-bold">
+        <li><a class="underline" href="/transportation/">竹北側交通與停車</a></li>
+        <li><a class="underline" href="https://fhy.wra.gov.tw/fhyv2/alert/water">水利署河川水位警戒</a></li>
+        <li><a class="underline" href="https://www.wra.gov.tw/wra02/NewsRiver.aspx?n=9966&amp;sms=0">第二河川分署即時水位</a></li>
+        <li><a class="underline" href="https://odm.hsinchu.gov.tw/Information/Introduction">新竹縣防災資訊</a></li>
+        <li><a class="underline" href="https://media.taiwan.net.tw/zh-tw/portal/travel/details/attraction_376440000a_000475">縣府景點資料</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl space-y-8 px-4 pb-12 sm:px-6 lg:px-8" aria-label="各線站點與接駁">
+    <p class="max-w-3xl leading-7 text-ink-900/75">各段時間為規劃估計。車程未計叫車、候車及塞車。跨區行程請查<a class="font-bold text-river-700 underline" href="https://hisatisfy.hccg.gov.tw/ibusWeb/">新竹市公車動態</a>或<a class="font-bold text-river-700 underline" href="https://www.taiwantrip.com.tw/Frontend/Route/Select_P?RouteID=R0003">台灣好行獅山線</a>，並預留返程時間。</p>
+    {routes.map((route) => (
+      <article id={route.id} class="scroll-mt-28 rounded-3xl bg-white/80 p-5 ring-1 ring-river-900/15 sm:p-8">
+        <h2 class="text-2xl font-black text-river-900 sm:text-3xl">{route.name}｜{route.heading}</h2>
+        <p class="mt-3 leading-7">{route.description}</p>
+        <p class="mt-2 font-bold text-river-900">{route.duration}</p>
+        <ol class="mt-5 list-decimal space-y-4 pl-5 marker:font-bold">
+          {route.stops.map(({ name, path, source, transfer, duration, visit }) => (
+            <li class="pl-1">
+              <h3 class="text-lg font-black">{path ? <a href={path} class="text-river-700 underline">{name}</a> : name}</h3>
+              <p class="mt-1 leading-7">{transfer}。停留 {duration}。</p>
+              <p class="leading-7">{visit}</p>
+              <a href={source} class="inline-flex min-h-12 items-center font-bold text-river-700 underline" aria-label={"查看" + name + "官方資訊"}>官方資訊</a>
+            </li>
+          ))}
+        </ol>
+        <p class="mt-4 rounded-2xl bg-tofu-100 p-4 leading-7">{route.tip}</p>
+        {route.id === "coast" && <p class="mt-3"><a href="https://ssw.hccg.gov.tw/posts" class="font-bold text-river-700 underline">查市府賞蟹步道開放公告</a></p>}
+      </article>
+    ))}
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pb-12 sm:px-6 lg:px-8" aria-labelledby="trip-tips">
+    <h2 id="trip-tips" class="text-3xl font-black text-ink-900">出發前準備</h2>
+    <ul class="mt-4 list-disc space-y-2 pl-5 leading-7">
+      <li>走海線先看潮汐和風勢，逛市集可在用餐尖峰前抵達。大雨時改排當日開放的市區場館。</li>
+      <li>手機先存回程班次、接送位置與票券。使用優待票帶相應證件，老街買小吃可準備少量現金。</li>
+      <li>在廟宇遵循參拜與拍攝指示，走進客庄時留在公共街巷，別擋住住家出入口。</li>
+    </ul>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-8" aria-labelledby="map-faq">
+    <h2 id="map-faq" class="text-3xl font-black text-ink-900">常見問題</h2>
+    <div class="mt-5 space-y-3">
+      {questions.map(({ question, answer }) => (
+        <details class="rounded-2xl bg-white/80 px-5 py-3 ring-1 ring-river-900/15">
+          <summary class="min-h-12 cursor-pointer py-3 font-black text-river-900">{question}</summary>
+          <p class="pb-2 leading-7">{answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .map-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .map-scroll:focus-visible {
+    outline: 3px solid #155b7e;
+    outline-offset: -3px;
+  }
+
+  .route-map {
+    min-width: 484px;
+  }
+
+  @media (max-width: 639px) {
+    .route-map .map-labels,
+    .route-map .map-landmark,
+    .route-map .map-route-name,
+    .route-map .map-stop-number {
+      font-size: 26px;
+    }
+
+    .route-map .map-route-name {
+      paint-order: stroke;
+      stroke: #fbf7e9;
+      stroke-linejoin: round;
+      stroke-width: 4px;
+    }
+
+    .route-map .map-stop-dot {
+      r: 13px;
+      stroke-width: 1.5px;
+    }
+  }
+</style>

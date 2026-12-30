@@ -11,6 +11,7 @@ export interface Props {
   imageAlt?: string;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
   noindex?: boolean;
+  analytics?: boolean;
 }
 
 const {
@@ -20,6 +21,7 @@ const {
   imageAlt = `${attraction.name} 竹北市河岸景觀`,
   jsonLd,
   noindex = false,
+  analytics = true,
 } = Astro.props;
 
 const fullTitle = pageTitle(title);
@@ -63,13 +65,17 @@ if (title && Astro.site) {
     <meta name="twitter:description" content={description} />
     {absoluteImage && <meta name="twitter:image" content={absoluteImage} />}
     <meta name="theme-color" content="#2b6e73" />
-    <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}></script>
-    <script is:inline define:vars={{ gaMeasurementId }}>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', gaMeasurementId);
-    </script>
+    {analytics && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}></script>
+        <script is:inline define:vars={{ gaMeasurementId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', gaMeasurementId);
+        </script>
+      </>
+    )}
     {jsonLdItems.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
   </head>
   <body>
