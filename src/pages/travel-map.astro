@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 
+const klookTourUrl = "https://affiliate.klook.com/redirect?aid=151338&aff_adid=1723975&k_site=https%3A%2F%2Fwww.klook.com%2Fzh-TW%2Factivity%2F87576-hsinchu-one-day-tour-from-taipei%2F";
+
 const routes = [
   {
     id: "culture",
@@ -308,6 +310,31 @@ const questions = [
     ))}
   </section>
 
+  <section class="mx-auto max-w-6xl px-4 pb-12 sm:px-6 lg:px-8" aria-labelledby="taipei-tour">
+    <div class="rounded-3xl bg-white/80 p-5 ring-1 ring-river-900/15 sm:p-8">
+      <h2 id="taipei-tour" class="text-2xl font-black text-river-900">從台北出發的新竹一日遊</h2>
+      <p class="mt-3 max-w-3xl leading-7">
+        想從台北車站搭車到新竹玩一天，可以另選這個付費接送團。行程安排新竹市立動物園、新竹都城隍廟、南寮漁港與魚鱗天梯。美山賞蟹步道視潮汐、風勢及當天安排而定。
+      </p>
+      <p class="mt-3 max-w-3xl leading-7">
+        團費含往返接送、導遊（中文、英文或日文）與活動保險。動物園門票及餐飲自理，無飯店接送，至少 4 人成團。出發時間、可訂日期與停靠地點以所選日期的商品行程為準。
+      </p>
+      <p class="mt-3 max-w-3xl leading-7">
+        此團另有行程，豆腐岩和海天一線未列為停靠點。豆腐岩開放的公共堤岸免門票。上方五條路線可自行安排，無須預訂此團。
+      </p>
+      <a
+        class="taipei-tour-link mt-5 flex min-h-16 w-full items-center justify-center rounded-2xl bg-river-900 px-4 py-3 text-center text-lg font-black hover:bg-river-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-river-900 sm:w-fit sm:min-w-72"
+        href={klookTourUrl}
+        rel="sponsored"
+        aria-describedby="taipei-tour-disclosure"
+      >在 Klook 查價格與可訂日期</a>
+      <p id="taipei-tour-disclosure" class="mt-2 max-w-3xl text-sm leading-6 text-ink-900/75">透過此聯盟連結完成符合條件的預訂，本站可能獲得佣金。</p>
+      <p class="mt-2 max-w-3xl text-sm leading-6 text-ink-900/75">
+        點擊後會前往 Klook。Klook 可能使用 Cookie 記錄推廣來源，並依其<a class="font-bold text-river-700 underline" href="https://www.klook.com/zh-TW/policy/">隱私權政策</a>處理預訂資料。另見 <a class="font-bold text-river-700 underline" href="https://www.klook.com/zh-TW/cookiepolicy/">Klook Cookie 政策</a>。
+      </p>
+    </div>
+  </section>
+
   <section class="mx-auto max-w-6xl px-4 pb-12 sm:px-6 lg:px-8" aria-labelledby="trip-tips">
     <h2 id="trip-tips" class="text-3xl font-black text-ink-900">出發前準備</h2>
     <ul class="mt-4 list-disc space-y-2 pl-5 leading-7">
@@ -331,6 +358,10 @@ const questions = [
 </BaseLayout>
 
 <style>
+  .taipei-tour-link {
+    color: #fff;
+  }
+
   .map-scroll {
     max-width: 100%;
     overflow-x: auto;
